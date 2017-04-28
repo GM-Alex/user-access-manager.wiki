@@ -23,3 +23,13 @@ Access:
 
 - You can deactivate the file locking at the UAM settings.
 - You can replace your media files in your posts. Just delete the old link and insert it again. (A new working link will generated)
+
+# Possible inconsistency for users at uam_access_group_to_object table
+
+First this doesn't affect the plugin in any way and is overwritten if you save the assignment to the user again. 
+For full details see: [https://github.com/GM-Alex/user-access-manager/issues/43](https://github.com/GM-Alex/user-access-manager/issues/43). If this affects you because you are using a custom query you can fix that by the following mysql statement:
+
+
+```mysql
+UPDATE wp_uam_accessgroup_to_object SET object_type = '_user_' WHERE general_object_type = '_user_';
+``` 
