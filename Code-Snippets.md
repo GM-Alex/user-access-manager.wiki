@@ -5,7 +5,7 @@ Taken from ([https://wordpress.org/support/topic/how-to-tell-if-the-logged-in-us
 A function that you can put into your themes function.php:
 
 ```php
-function uam_user_in_group($groupName='', $userId='') {
+function uamIsUserInGroup($groupName='', $userId='') {
     if (empty($userId)) {
         $userId = get_current_user_id();
     }
@@ -30,7 +30,7 @@ function uam_user_in_group($groupName='', $userId='') {
 And then just call it like this with group name and an optional user id as second parameter:
 
 ```php
-if (wsm_uam_user_in_group('MyGroupName')) {
+if (uamIsUserInGroup('MyGroupName')) {
     echo 'User is in group'!;
 } else {
     echo 'User is not in group'!;
