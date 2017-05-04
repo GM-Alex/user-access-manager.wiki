@@ -1,0 +1,36 @@
+# How to tell if the logged in user is in a group?
+
+Taken from ([https://wordpress.org/support/topic/how-to-tell-if-the-logged-in-user-is-in-a-group/](https://wordpress.org/support/topic/how-to-tell-if-the-logged-in-user-is-in-a-group/) - Thanks to Christian Leuenberg
+
+A function that you can put into your themes function.php:
+
+```php
+function uam_user_in_group($groupName='', $userId='') {
+	if (empty($userId)) {
+		$userId = get_current_user_id();
+	}
+
+    global $userAccessManager;
+    if (isset($userAccessManager)) {
+        $uamAccessHandler 	= $userAccessManager->getAccessHandler();
+        $userGroupsForUser 	= $uamAccessHandler->getUserGroupsForObject('_user_', $userId);
+        foreach($userGroupsForUser as $element) {
+            if ($element->getName() == $groupName) {
+                return true;
+            }
+        }
+    } else {
+        return false;
+    }
+}
+```
+
+And then just call it like this with group name and an optional user id as second parameter:
+
+```php
+if (wsm_uam_user_in_group('MyGroupName')) {
+        echo 'User is in group'!;
+} else {
+        echo 'User is not in group'!;
+}
+```
