@@ -31,8 +31,8 @@ And then just call it like this with group name and an optional user id as secon
 
 ```php
 if (uamIsUserInGroup('MyGroupName')) {
-    echo 'User is in group'!;
+    echo 'User is in group!';
 } else {
-    echo 'User is not in group'!;
+    echo 'User is not in group!';
 }
 ```
