@@ -1,6 +1,6 @@
 # How to tell if the logged in user is in a group?
 
-Taken from ([https://wordpress.org/support/topic/how-to-tell-if-the-logged-in-user-is-in-a-group/](https://wordpress.org/support/topic/how-to-tell-if-the-logged-in-user-is-in-a-group/) - Thanks to Christian Leuenberg
+Taken from [https://wordpress.org/support/topic/how-to-tell-if-the-logged-in-user-is-in-a-group/](https://wordpress.org/support/topic/how-to-tell-if-the-logged-in-user-is-in-a-group/) - Thanks to Christian Leuenberg
 
 A function that you can put into your themes function.php:
 
