@@ -1,6 +1,6 @@
 # Why am I getting an [L] after the title of posts?
 
-This is an administration hint added to restricted contents and is only shown to users which have the rights to configure the User Access Manager (administrators and so on).
+This is an administration hint added to restricted contents and is only shown to users which have the rights to configure the User Access Manager (administrators and so on). This can be deactivated at the settings page.
 
 # How works the User Access Manager?
 
