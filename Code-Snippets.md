@@ -1,3 +1,20 @@
+# Get all user of a user group
+```php
+//Given that you already have the user group.
+$userGroup->getFullUsers();
+```
+
+# Get all user groups for user
+
+```php
+global $userAccessManager;
+
+if (isset($userAccessManager)) {
+    $uamAccessHandler = $userAccessManager->getAccessHandler();
+    $userGroupsForUser = $uamAccessHandler->getUserGroupsForObject(ObjectHandler::GENERAL_USER_OBJECT_TYPE, $userId);
+}
+```
+
 # How to tell if the logged in user is in a group?
 
 Taken from [https://wordpress.org/support/topic/how-to-tell-if-the-logged-in-user-is-in-a-group/](https://wordpress.org/support/topic/how-to-tell-if-the-logged-in-user-is-in-a-group/) - Thanks to Christian Leuenberg
@@ -14,7 +31,7 @@ function uamIsUserInGroup($groupName='', $userId='') {
 
     if (isset($userAccessManager)) {
         $uamAccessHandler = $userAccessManager->getAccessHandler();
-        $userGroupsForUser = $uamAccessHandler->getUserGroupsForObject('_user_', $userId);
+        $userGroupsForUser = $uamAccessHandler->getUserGroupsForObject(ObjectHandler::GENERAL_USER_OBJECT_TYPE, $userId);
 
         foreach($userGroupsForUser as $element) {
             if ($element->getName() == $groupName) {
