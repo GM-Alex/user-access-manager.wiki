@@ -1,4 +1,4 @@
-# [Get all user of a user group](#other)
+# Get all user of a user group
 ```php
 //Given that you already have the user group.
 $userGroup->getFullUsers();
