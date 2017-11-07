@@ -10,8 +10,8 @@ $userGroup->getFullUsers();
 global $userAccessManager;
 
 if (isset($userAccessManager)) {
-    $uamAccessHandler = $userAccessManager->getAccessHandler();
-    $userGroupsForUser = $uamAccessHandler->getUserGroupsForObject(ObjectHandler::GENERAL_USER_OBJECT_TYPE, $userId);
+    $userGroupHandler = $userAccessManager->getUserGroupHandler();
+    $userGroupsForUser = $userGroupHandler->getUserGroupsForObject(ObjectHandler::GENERAL_USER_OBJECT_TYPE, $userId);
 }
 ```
 
@@ -30,8 +30,8 @@ function uamIsUserInGroup($groupName='', $userId='') {
     global $userAccessManager;
 
     if (isset($userAccessManager)) {
-        $uamAccessHandler = $userAccessManager->getAccessHandler();
-        $userGroupsForUser = $uamAccessHandler->getUserGroupsForObject(ObjectHandler::GENERAL_USER_OBJECT_TYPE, $userId);
+        $userGroupHandler = $userAccessManager->getUserGroupHandler();
+        $userGroupsForUser = $userGroupHandler->getUserGroupsForObject(ObjectHandler::GENERAL_USER_OBJECT_TYPE, $userId);
 
         foreach($userGroupsForUser as $element) {
             if ($element->getName() == $groupName) {
