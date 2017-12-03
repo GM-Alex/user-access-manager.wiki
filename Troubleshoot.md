@@ -15,3 +15,22 @@ For full details see: [https://github.com/GM-Alex/user-access-manager/issues/43]
 ```mysql
 UPDATE wp_uam_accessgroup_to_object SET object_type = '_user_' WHERE general_object_type = '_user_';
 ``` 
+
+# Fatal error class PHP not found
+
+If you are getting an error like the following
+
+```php
+PHP Fatal error: Uncaught Error: Class 'UserAccessManager\Wrapper\Php' not found in /…/wp-content/plugins/user-access-manager/init.php:38
+Stack trace:
+#0 /…/wp-content/plugins/user-access-manager/user-access-manager.php(75): initUserAccessManger()
+#1 /…/wp-settings.php(305): include_once('/…/…')
+#2 /var/www/infos/wp-config.php(124): require_once('/…/…')
+#3 /…/wp-load.php(37): require_once('/…/…')
+#4 /…/wp-blog-header.php(13): require_once('/…/…')
+#5 /…/index.php(17): require('/…/…')
+#6 {main}
+thrown in /…/wp-content/plugins/user-access-manager/init.php on line 38
+```
+
+Run `composer dump-autoload -o` at the plugin folder. Composer need to be installed, for more information about composer visit [https://getcomposer.org/](https://getcomposer.org/) 
