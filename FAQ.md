@@ -2,11 +2,11 @@
 
 This is an administration hint added to restricted contents and is only shown to users which have the rights to configure the User Access Manager (administrators and so on). This can be deactivated at the settings page.
 
-# How works the User Access Manager?
+# How does the User Access Manager work?
 
 All posts/pages which are not in a user access group are accessible to all users. Posts/pages can put to groups by themselves, categories or recursive (most by pages).
 
-# How dose "Role affiliation" work?
+# How does "Role affiliation" work?
 
 This example will give you an overview:
 
